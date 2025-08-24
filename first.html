@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WhatsApp Chat UI</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+<style>
+  body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: #ece5dd;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+  }
+
+  .chat-container {
+    width: 380px;
+    height: 500px;
+    background: #fff;
+    border-radius: 15px;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    overflow: hidden;
+  }
+
+  /* Header with profile image */
+  .chat-header {
+    height: 60px;
+    background: #075E54;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    padding: 0 15px;
+    font-weight: bold;
+    font-size: 18px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  }
+
+  .chat-header img {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    margin-right: 10px;
+    object-fit: cover;
+  }
+
+  .messages {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding: 15px;
+    gap: 12px;
+    overflow-y: auto;
+    background: #141414;
+  }
+
+  .message {
+    max-width: 75%;
+    padding: 12px 16px;
+    border-radius: 20px;
+    opacity: 0;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.15);
+    word-wrap: break-word;
+  }
+
+  .sent {
+    background: #f8faf7;
+    align-self: flex-start;
+    border-top-left-radius: 0;
+  }
+
+  .received {
+    background: #08796a;
+    align-self: flex-end;
+    border-top-right-radius: 0;
+  }
+
+  .received img, .sent img {
+    max-width: 150px;
+    border-radius: 10px;
+  }
+
+  .messages::-webkit-scrollbar {
+    width: 5px;
+  }
+  .messages::-webkit-scrollbar-thumb {
+    background: rgba(0,0,0,0.2);
+    border-radius: 2px;
+  }
+</style>
+</head>
+<body>
+
+<div class="chat-container">
+  <div class="chat-header">
+    AbcDI
+  </div>
+  <div class="messages">
+    <div class="message sent" id="msg1">
+      We 3 made it individually!<br>Told ya I know my team
+    </div>
+    
+    <div class="message received" id="msg2">
+      I knew you guys'd nail it anyway!
+    </div>
+    <div class="message received" id="msg4">
+      Congrats tho :'3
+      </div>
+    <div class="message sent" id="msg3">
+      <!-- Photo will go here -->
+    </div>
+  </div>
+</div>
+
+<script>
+  // Animate first sent message
+  anime({
+    targets: '#msg1',
+    translateX: [-50,0],
+    opacity: [0,1],
+    duration: 1000,
+    easing: 'easeOutExpo'
+  });
+
+  // Animate received message
+  anime({
+    targets: '#msg2',
+    translateX: [50,0],
+    opacity: [0,1],
+    duration: 1000,
+    easing: 'easeOutExpo',
+    delay: 1200
+  });
+  // Animate received message
+  anime({
+    targets: '#msg4',
+    translateX: [50,0],
+    opacity: [0,1],
+    duration: 1000,
+    easing: 'easeOutExpo',
+    delay: 1200
+  });
+
+  // Function to add photo to third sent message
+  function addPhoto(src) {
+    const msg3 = document.getElementById('msg3');
+    const img = document.createElement('img');
+    img.src = src;
+    img.style.maxWidth = '100px';
+    img.style.borderRadius = '100px';
+    msg3.appendChild(img);
+
+    // Animate photo appearing
+    anime({
+      targets: msg3,
+      translateX: [-50,0],
+      opacity: [0,1],
+      duration: 1000,
+      easing: 'easeOutExpo',
+      delay: 2500
+    });
+  }
+
+  // Add photo (replace with your actual image)
+  addPhoto('ab.png');
+</script>
+
+</body>
+</html>
